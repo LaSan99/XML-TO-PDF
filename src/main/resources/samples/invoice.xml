@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<invoice>
+    <header>
+        <invoiceNumber>INV-2024-001</invoiceNumber>
+        <invoiceDate>2024-10-21</invoiceDate>
+        <dueDate>2024-11-21</dueDate>
+    </header>
+    
+    <seller>
+        <name>ABC Corporation</name>
+        <address>123 Business Street</address>
+        <city>New York</city>
+        <state>NY</state>
+        <zip>10001</zip>
+        <country>USA</country>
+        <phone>+1-555-0100</phone>
+        <email>sales@abccorp.com</email>
+        <taxId>12-3456789</taxId>
+    </seller>
+    
+    <buyer>
+        <name>XYZ Enterprises</name>
+        <address>456 Commerce Avenue</address>
+        <city>Los Angeles</city>
+        <state>CA</state>
+        <zip>90001</zip>
+        <country>USA</country>
+        <phone>+1-555-0200</phone>
+        <email>billing@xyzent.com</email>
+        <taxId>98-7654321</taxId>
+    </buyer>
+    
+    <items>
+        <item>
+            <description>Professional Services - Consulting</description>
+            <quantity>40</quantity>
+            <unit>hours</unit>
+            <unitPrice>150.00</unitPrice>
+            <total>6000.00</total>
+        </item>
+        <item>
+            <description>Software License - Enterprise Edition</description>
+            <quantity>5</quantity>
+            <unit>licenses</unit>
+            <unitPrice>500.00</unitPrice>
+            <total>2500.00</total>
+        </item>
+        <item>
+            <description>Technical Support - Premium</description>
+            <quantity>12</quantity>
+            <unit>months</unit>
+            <unitPrice>200.00</unitPrice>
+            <total>2400.00</total>
+        </item>
+    </items>
+    
+    <summary>
+        <subtotal>10900.00</subtotal>
+        <taxRate>0.08</taxRate>
+        <taxAmount>872.00</taxAmount>
+        <total>11772.00</total>
+        <currency>USD</currency>
+    </summary>
+    
+    <notes>
+        <note>Payment due within 30 days</note>
+        <note>Please include invoice number with payment</note>
+        <note>Thank you for your business!</note>
+    </notes>
+    
+    <paymentInfo>
+        <bankName>First National Bank</bankName>
+        <accountNumber>****1234</accountNumber>
+        <routingNumber>****5678</routingNumber>
+        <swiftCode>FNBAUS33</swiftCode>
+    </paymentInfo>
+</invoice>

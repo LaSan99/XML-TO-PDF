@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "XML to PDF API",
+    "description": "REST API for XML to XSLT transformation and PDF generation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "XSLT Transformation",
+      "item": [
+        {
+          "name": "Transform XML (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"xmlContent\": \"<?xml version=\\\"1.0\\\"?><invoice><header><invoiceNumber>INV-001</invoiceNumber></header></invoice>\",\n  \"xsltContent\": \"<?xml version=\\\"1.0\\\"?><xsl:stylesheet version=\\\"1.0\\\" xmlns:xsl=\\\"http://www.w3.org/1999/XSL/Transform\\\"><xsl:template match=\\\"/\\\"><html><body><h1>Invoice: <xsl:value-of select=\\\"invoice/header/invoiceNumber\\\"/></h1></body></html></xsl:template></xsl:stylesheet>\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/transform",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transform"]
+            }
+          }
+        },
+        {
+          "name": "Transform XML (Files)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "xmlFile",
+                  "type": "file",
+                  "src": "src/main/resources/samples/invoice.xml"
+                },
+                {
+                  "key": "xsltFile",
+                  "type": "file",
+                  "src": "src/main/resources/samples/invoice-to-html.xslt"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/transform/files",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transform", "files"]
+            }
+          }
+        },
+        {
+          "name": "Validate XML and XSLT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"xmlContent\": \"<?xml version=\\\"1.0\\\"?><invoice><header><invoiceNumber>INV-001</invoiceNumber></header></invoice>\",\n  \"xsltContent\": \"<?xml version=\\\"1.0\\\"?><xsl:stylesheet version=\\\"1.0\\\" xmlns:xsl=\\\"http://www.w3.org/1999/XSL/Transform\\\"><xsl:template match=\\\"/\\\"><html><body><h1>Invoice</h1></body></html></xsl:template></xsl:stylesheet>\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/transform/validate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transform", "validate"]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transform/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transform", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PDF Generation",
+      "item": [
+        {
+          "name": "Generate PDF (Files)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "xmlFile",
+                  "type": "file",
+                  "src": "src/main/resources/samples/invoice.xml"
+                },
+                {
+                  "key": "xsltFile",
+                  "type": "file",
+                  "src": "src/main/resources/samples/invoice-to-fo.xslt"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/pdf/generate/files",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "pdf", "generate", "files"]
+            }
+          }
+        },
+        {
+          "name": "Preview PDF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"xmlContent\": \"<?xml version=\\\"1.0\\\"?><invoice><header><invoiceNumber>INV-001</invoiceNumber></header></invoice>\",\n  \"xsltContent\": \"<?xml version=\\\"1.0\\\"?><xsl:stylesheet version=\\\"1.0\\\" xmlns:xsl=\\\"http://www.w3.org/1999/XSL/Transform\\\" xmlns:fo=\\\"http://www.w3.org/1999/XSL/Format\\\"><xsl:template match=\\\"/\\\"><fo:root><fo:layout-master-set><fo:simple-page-master master-name=\\\"A4\\\" page-height=\\\"29.7cm\\\" page-width=\\\"21cm\\\"><fo:region-body/></fo:simple-page-master></fo:layout-master-set><fo:page-sequence master-reference=\\\"A4\\\"><fo:flow flow-name=\\\"xsl-region-body\\\"><fo:block>Invoice: <xsl:value-of select=\\\"invoice/header/invoiceNumber\\\"/></fo:block></fo:flow></fo:page-sequence></fo:root></xsl:template></xsl:stylesheet>\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/pdf/preview",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "pdf", "preview"]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pdf/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "pdf", "health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
